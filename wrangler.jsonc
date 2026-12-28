@@ -1,0 +1,9 @@
+// Cloudflare Workers static assets: serves public/ as it is, no code, no build.
+{
+  "name": "fv-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
