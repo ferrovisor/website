@@ -25,3 +25,17 @@ pre i{color:var(--panel-dim);font-style:normal}
 li{margin:.35rem 0}
 footer{margin-top:4rem;position:relative;padding-top:1.2rem;padding-bottom:3rem;color:var(--dim);font-size:.92rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
 footer::before{content:"";position:absolute;top:0;left:1.25rem;right:1.25rem;border-top:1px solid var(--line)}
+.demo{margin:1.6rem 0;background:var(--panel);color:var(--panel-ink);border-radius:6px;padding:1.1rem 1.2rem}
+.demo pre{margin:0;padding:0;border-radius:0;background:none;overflow:hidden;font-size:clamp(.6rem,2.75vw,1.02rem);line-height:1.55}
+.demo .grid span{display:inline-block;width:12.5%;text-align:center}
+.demo .log{margin-top:1rem;padding-top:.9rem;border-top:1px solid #3a352f;font-size:clamp(.58rem,2.5vw,.88rem);min-height:calc(10*1.55em + .9rem);color:var(--panel-dim);white-space:pre-wrap}
+.demo .ok{color:#9ecb8b}
+.demo .new{color:#f3d08a}
+.demo .dead{color:#1d1b19;background:var(--panel-rust)}
+.demo .none{color:#5d554b}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:2rem;margin-bottom:.7rem}
+.clock{font:700 1.3rem/1 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:var(--panel-rust);white-space:pre}
+.bar button{font:inherit;font-size:.85rem;color:var(--panel-ink);background:none;border:1px solid #5d554b;border-radius:4px;padding:.25rem .7rem;cursor:pointer}
+.bar button:hover{border-color:var(--panel-ink)}
+.bar button:focus-visible{outline:2px solid var(--panel-rust);outline-offset:2px}
+.demo figcaption{margin-top:.9rem;font-size:.85rem;color:var(--panel-dim)}

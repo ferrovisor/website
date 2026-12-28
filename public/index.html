@@ -16,6 +16,27 @@
 <p class="lead">Ferrovisor is a type-1 hypervisor written in Rust. It runs directly on Intel hardware, boots Linux micro-VMs in milliseconds, and turns a running VM into a template that you can fork.</p>
 <p class="status"><strong>Experimental.</strong> The first public release is in preparation. The source code will be published at <a href="https://github.com/ferrovisor">github.com/ferrovisor</a>, under the AGPL-3.0.</p>
 
+<figure class="demo" id="demo">
+<div class="bar"><span class="clock">273 ms</span><button type="button" hidden>Play again</button></div>
+<pre class="grid" role="img" aria-label="32 virtual machines, each with the milliseconds from its creation to the end of its first command: about 9."><span class="ok"> 11.0</span><span class="ok">  9.2</span><span class="ok">  9.3</span><span class="ok">  9.2</span><span class="ok">  8.2</span><span class="ok">  8.3</span><span class="ok">  8.1</span><span class="ok">  8.2</span>
+<span class="ok">  8.1</span><span class="ok">  8.2</span><span class="ok">  8.2</span><span class="ok">  8.3</span><span class="ok">  8.4</span><span class="ok">  8.1</span><span class="ok">  8.2</span><span class="ok">  8.4</span>
+<span class="ok">  8.3</span><span class="ok">  8.3</span><span class="ok">  8.6</span><span class="ok">  8.3</span><span class="ok">  8.4</span><span class="ok">  8.6</span><span class="ok">  8.4</span><span class="ok">  8.4</span>
+<span class="ok">  8.4</span><span class="ok">  8.5</span><span class="ok">  8.5</span><span class="ok">  8.5</span><span class="ok">  8.6</span><span class="ok">  8.4</span><span class="ok">  8.6</span><span class="ok">  8.6</span>
+</pre>
+<pre class="log">$ fork 32 sandboxes, say hello from each
+  hello from box-32
+  32 machines, 48 MB together, 273 ms</pre>
+<figcaption>A recorded session on one desktop PC, 25 times slower than it was. Each number is one new virtual machine: the milliseconds from asking for it to the end of its first command.</figcaption>
+</figure>
+
+<ul class="nums">
+<li class="num"><b>7.6 ms</b> from asking for a sandbox to the first output of a command in its own new VM</li>
+<li class="num"><b>19 ms</b> from asking for a database to the first answer of the PostgreSQL in its own new VM, over the network</li>
+<li class="num"><b>31 ms</b> to boot a Linux VM from nothing to its first process</li>
+</ul>
+<p>Measured on one desktop PC in our lab. The first two are medians over many forks of a running template, the sandbox with a minimal image. Your hardware will differ.</p>
+
+<h2>What it does</h2>
 <pre class="art" role="img" aria-label="Diagram: a management VM and several forks of one template run side by side on Ferrovisor, which runs directly on the hardware.">┌───────────────┐ ┌────────┐ ┌────────┐ ┌────────┐
 │ management VM │ │ <b>fork 1</b> │ │ <b>fork 2</b> │ │ <b>fork 3</b> │ …
 │ <i>API, network</i>  │ │ <i>Linux</i>  │ │ <i>Linux</i>  │ │ <i>Linux</i>  │
@@ -27,15 +48,6 @@
 ┌────────────────────────────────────────────────┐
 │ <i>Intel CPU with VT-x and VT-d, no host system</i>   │
 └────────────────────────────────────────────────┘</pre>
-
-<ul class="nums">
-<li class="num"><b>7.6 ms</b> from asking for a sandbox to the first output of a command in its own new VM</li>
-<li class="num"><b>19 ms</b> from asking for a database to the first answer of the PostgreSQL in its own new VM, over the network</li>
-<li class="num"><b>31 ms</b> to boot a Linux VM from nothing to its first process</li>
-</ul>
-<p>Measured on one desktop PC in our lab. The first two are medians over many forks of a running template, the sandbox with a minimal image. Your hardware will differ.</p>
-
-<h2>What it does</h2>
 <ul>
 <li><strong>Forks.</strong> A fork shares its template's memory until it writes. It gets its own address, host name, random-number state and time to live.</li>
 <li><strong>Little privileged code.</strong> The hypervisor has no network stack, no file system and no image handling. A Linux management VM owns the network card and serves the HTTP API.</li>
@@ -49,5 +61,6 @@
 <p>Questions: <a href="mailto:hello@ferrovisor.org">hello@ferrovisor.org</a>. Security problems, privately please: <a href="mailto:security@ferrovisor.org">security@ferrovisor.org</a>.</p>
 </main>
 <footer><span>Ferrovisor</span><a href="https://github.com/ferrovisor">GitHub</a><a href="/legal/">Impressum and privacy</a></footer>
+<script src="/demo.js" defer></script>
 </body>
 </html>
