@@ -14,19 +14,19 @@
 <main>
 <h1>A small bare-metal hypervisor that forks virtual machines</h1>
 <p class="lead">Ferrovisor is a type-1 hypervisor written in Rust. It runs directly on Intel hardware, boots Linux micro-VMs in milliseconds, and turns a running VM into a template that you can fork.</p>
-<p class="status"><strong>Experimental.</strong> The first public release is in preparation. The source code will be published here and at <a href="https://github.com/ferrovisor">github.com/ferrovisor</a>, under the AGPL-3.0.</p>
+<p class="status"><strong>Experimental.</strong> The first public release is in preparation. The source code will be published at <a href="https://github.com/ferrovisor">github.com/ferrovisor</a>, under the AGPL-3.0.</p>
 
-<pre role="img" aria-label="Diagram: a management VM and several forks of one template run side by side on Ferrovisor, which runs directly on the hardware."> ┌───────────────┐ ┌────────┐ ┌────────┐ ┌────────┐
- │ management VM │ │ <b>fork 1</b> │ │ <b>fork 2</b> │ │ <b>fork 3</b> │ …
- │ <i>API, network</i>  │ │ <i>Linux</i>  │ │ <i>Linux</i>  │ │ <i>Linux</i>  │
- └───────────────┘ └───┬────┘ └───┬────┘ └───┬────┘
-                       └────── template ─────┘
- ┌────────────────────────────────────────────────┐
- │ <b>ferrovisor</b>                                     │
- └────────────────────────────────────────────────┘
- ┌────────────────────────────────────────────────┐
- │ <i>Intel CPU with VT-x and VT-d, no host system</i>   │
- └────────────────────────────────────────────────┘</pre>
+<pre class="art" role="img" aria-label="Diagram: a management VM and several forks of one template run side by side on Ferrovisor, which runs directly on the hardware.">┌───────────────┐ ┌────────┐ ┌────────┐ ┌────────┐
+│ management VM │ │ <b>fork 1</b> │ │ <b>fork 2</b> │ │ <b>fork 3</b> │ …
+│ <i>API, network</i>  │ │ <i>Linux</i>  │ │ <i>Linux</i>  │ │ <i>Linux</i>  │
+└───────────────┘ └───┬────┘ └───┬────┘ └───┬────┘
+                      └────── template ─────┘
+┌────────────────────────────────────────────────┐
+│ <b>ferrovisor</b>                                     │
+└────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────┐
+│ <i>Intel CPU with VT-x and VT-d, no host system</i>   │
+└────────────────────────────────────────────────┘</pre>
 
 <ul class="nums">
 <li class="num"><b>31 ms</b> from creating a VM to its first process, booting a Linux kernel</li>

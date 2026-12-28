@@ -16,10 +16,12 @@ a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 .lead{font-size:1.15rem;color:var(--dim)}
 .status{border-left:3px solid var(--rust);padding:.1rem 0 .1rem 1rem;margin:1.6rem 0}
 pre{background:var(--panel);color:var(--panel-ink);padding:1.2rem;border-radius:6px;overflow-x:auto;font-size:.82rem;line-height:1.35;margin:1.4rem 0}
+.art{font-size:clamp(.5rem,2.5vw,1.1rem);line-height:1.2;padding:1.2em}
 pre b{color:var(--panel-rust);font-weight:700}
 pre i{color:var(--panel-dim);font-style:normal}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.4rem;padding:0;margin:1.4rem 0;list-style:none}
 .num{border-top:1px solid var(--line);padding-top:.7rem;color:var(--dim)}
 .num b{display:block;font-size:2rem;line-height:1.2;color:var(--ink);letter-spacing:-.03em}
 li{margin:.35rem 0}
-footer{margin-top:4rem;padding-top:1.2rem;padding-bottom:3rem;color:var(--dim);font-size:.92rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+footer{margin-top:4rem;position:relative;padding-top:1.2rem;padding-bottom:3rem;color:var(--dim);font-size:.92rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+footer::before{content:"";position:absolute;top:0;left:1.25rem;right:1.25rem;border-top:1px solid var(--line)}
