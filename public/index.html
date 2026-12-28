@@ -29,10 +29,11 @@
 └────────────────────────────────────────────────┘</pre>
 
 <ul class="nums">
-<li class="num"><b>31 ms</b> from creating a VM to its first process, booting a Linux kernel</li>
-<li class="num"><b>68 ms</b> median from asking for a fork to the first answer of the PostgreSQL inside it, over the network</li>
+<li class="num"><b>7.6 ms</b> from asking for a sandbox to the first output of a command in its own new VM</li>
+<li class="num"><b>19 ms</b> from asking for a database to the first answer of the PostgreSQL in its own new VM, over the network</li>
+<li class="num"><b>31 ms</b> to boot a Linux VM from nothing to its first process</li>
 </ul>
-<p>Both measured on one desktop PC in our lab. Your hardware will differ.</p>
+<p>Measured on one desktop PC in our lab. The first two are medians over many forks of a running template, the sandbox with a minimal image. Your hardware will differ.</p>
 
 <h2>What it does</h2>
 <ul>

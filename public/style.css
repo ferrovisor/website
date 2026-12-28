@@ -19,7 +19,7 @@ pre{background:var(--panel);color:var(--panel-ink);padding:1.2rem;border-radius:
 .art{font-size:clamp(.5rem,2.5vw,1.1rem);line-height:1.2;padding:1.2em}
 pre b{color:var(--panel-rust);font-weight:700}
 pre i{color:var(--panel-dim);font-style:normal}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.4rem;padding:0;margin:1.4rem 0;list-style:none}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.4rem;padding:0;margin:1.4rem 0;list-style:none}
 .num{border-top:1px solid var(--line);padding-top:.7rem;color:var(--dim)}
 .num b{display:block;font-size:2rem;line-height:1.2;color:var(--ink);letter-spacing:-.03em}
 li{margin:.35rem 0}
