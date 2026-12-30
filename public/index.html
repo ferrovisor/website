@@ -57,7 +57,15 @@
 <h2>What it is for</h2>
 <p>Sandboxes for AI agents and other code you do not trust: one VM per task, forked when needed and thrown away afterwards. A container image becomes a template, and one command runs in a new VM of its own:</p>
 <pre>$ fvctl sandbox run python -- python3 -c 'print("hello from a VM")'</pre>
-<p>AI agents get the same as tools through the Model Context Protocol (<code>fvctl mcp</code>). Before the release, our test machine ran 3.3 million small sandboxes in 24 hours without a failure.</p>
+<p>AI agents get the same as tools through the Model Context Protocol (<code>fvctl mcp</code>).</p>
+
+<h2>How it is tested</h2>
+<ul>
+<li><strong>In the public repository:</strong> 545 unit tests and 7 fuzz targets.</li>
+<li><strong>In QEMU:</strong> 151 scenarios that boot the hypervisor. 27 of them are about hostile guests: VMs that misuse the CPU, memory, devices or the network, and must not harm the hypervisor or other VMs. This suite is not public.</li>
+<li><strong>On a real machine:</strong> among other tests, 3.3 million small sandboxes in 24 hours before the release, without a failure.</li>
+</ul>
+<p>Tests find bugs, they do not prove that there are none. No outside security review has been done yet.</p>
 
 <h2>Try it</h2>
 <ul>
