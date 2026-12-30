@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ferrovisor: a small bare-metal hypervisor in Rust</title>
-<meta name="description" content="A type-1 hypervisor in Rust that starts Linux micro-VMs in milliseconds and forks them. Experimental, first release coming.">
+<meta name="description" content="A type-1 hypervisor in Rust that starts Linux micro-VMs in milliseconds and forks them. Experimental, version 0.1.0.">
 <link rel="canonical" href="https://ferrovisor.org/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
@@ -14,7 +14,7 @@
 <main>
 <h1>A small bare-metal hypervisor that forks virtual machines</h1>
 <p class="lead">Ferrovisor is a type-1 hypervisor written in Rust. It runs directly on Intel hardware, boots Linux micro-VMs in milliseconds, and turns a running VM into a template that you can fork.</p>
-<p class="status"><strong>Experimental.</strong> The first public release is in preparation. The source code will be published at <a href="https://github.com/ferrovisor">github.com/ferrovisor</a>, under the AGPL-3.0.</p>
+<p class="status"><strong>Experimental.</strong> Version 0.1.0 is the first public release, as source code under the AGPL-3.0: <a href="https://github.com/ferrovisor/ferrovisor">github.com/ferrovisor/ferrovisor</a>. A ready-made image comes next.</p>
 
 <figure class="demo" id="demo">
 <div class="bar"><span class="clock">273 ms</span><button type="button" hidden>Play again</button></div>
@@ -30,8 +30,8 @@
 </figure>
 
 <ul class="nums">
-<li class="num"><b>7.6 ms</b> from asking for a sandbox to the first output of a command in its own new VM</li>
-<li class="num"><b>19 ms</b> from asking for a database to the first answer of the PostgreSQL in its own new VM, over the network</li>
+<li class="num"><b>7.1 ms</b> from asking for a sandbox to the first output of a command in its own new VM</li>
+<li class="num"><b>18 ms</b> from asking for a database to the first answer of the PostgreSQL in its own new VM, over the network</li>
 <li class="num"><b>31 ms</b> to boot a Linux VM from nothing to its first process</li>
 </ul>
 <p>Measured on one desktop PC in our lab. The first two are medians over many forks of a running template, the sandbox with a minimal image. Your hardware will differ.</p>
@@ -54,13 +54,23 @@
 <li><strong>Closed by default.</strong> VMs cannot reach each other, and reach the network only where you allow it.</li>
 </ul>
 
-<h2>What comes first</h2>
-<p>Sandboxes for AI agents and other code you do not trust: one VM per task, forked when needed and thrown away afterwards. This part is in development.</p>
+<h2>What it is for</h2>
+<p>Sandboxes for AI agents and other code you do not trust: one VM per task, forked when needed and thrown away afterwards. A container image becomes a template, and one command runs in a new VM of its own:</p>
+<pre>$ fvctl sandbox run python -- python3 -c 'print("hello from a VM")'</pre>
+<p>AI agents get the same as tools through the Model Context Protocol (<code>fvctl mcp</code>). Before the release, our test machine ran 3.3 million small sandboxes in 24 hours without a failure.</p>
+
+<h2>Try it</h2>
+<ul>
+<li><a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/10-try-it-in-a-vm.md">In a virtual machine</a>, with QEMU or Proxmox VE. You need an Intel CPU, nested virtualization, and some patience for the first build.</li>
+<li><a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/07-real-hardware.md">On a real machine</a>, from a USB stick.</li>
+<li><a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/12-sandbox.md">Sandboxes and AI agents</a>, step by step.</li>
+</ul>
+<p>Read the <a href="https://github.com/ferrovisor/ferrovisor#known-limitations">known limitations</a> first. Do not use it for anything important yet.</p>
 
 <h2>Contact</h2>
-<p>Questions: <a href="mailto:hello@ferrovisor.org">hello@ferrovisor.org</a>. Security problems, privately please: <a href="mailto:security@ferrovisor.org">security@ferrovisor.org</a>.</p>
+<p>Bugs and ideas: <a href="https://github.com/ferrovisor/ferrovisor/issues">issues on GitHub</a>. Questions: <a href="mailto:hello@ferrovisor.org">hello@ferrovisor.org</a>. Security problems, privately please: <a href="mailto:security@ferrovisor.org">security@ferrovisor.org</a>.</p>
 </main>
-<footer><span>Ferrovisor</span><a href="https://github.com/ferrovisor">GitHub</a><a href="/legal/">Impressum and privacy</a></footer>
+<footer><span>Ferrovisor</span><a href="https://github.com/ferrovisor/ferrovisor">GitHub</a><a href="/legal/">Impressum and privacy</a></footer>
 <script src="/demo.js" defer></script>
 </body>
 </html>
