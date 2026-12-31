@@ -14,6 +14,7 @@ p{margin:.7rem 0;max-width:40rem}
 a{color:var(--rust);text-underline-offset:.18em}
 a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 .lead{font-size:1.15rem;color:var(--dim)}
+.cmd{font-size:clamp(.72rem,2.6vw,.95rem);white-space:pre-wrap;overflow-wrap:anywhere}
 .status{border-left:3px solid var(--rust);padding:.1rem 0 .1rem 1rem;margin:1.6rem 0}
 pre{background:var(--panel);color:var(--panel-ink);padding:1.2rem;border-radius:6px;overflow-x:auto;font-size:.82rem;line-height:1.35;margin:1.4rem 0}
 .art{font-size:clamp(.5rem,2.5vw,1.1rem);line-height:1.2;padding:1.2em}

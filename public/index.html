@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ferrovisor: a small bare-metal hypervisor in Rust</title>
-<meta name="description" content="A type-1 hypervisor in Rust that starts Linux micro-VMs in milliseconds and forks them. Experimental, version 0.1.0.">
+<title>Ferrovisor: a fresh virtual machine for every task of your AI agent</title>
+<meta name="description" content="Sandboxes for AI agents: each one a new Linux virtual machine, ready in milliseconds and thrown away afterwards. MCP server included. A bare-metal type-1 hypervisor written in Rust, open source, experimental.">
 <link rel="canonical" href="https://ferrovisor.org/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
@@ -12,9 +12,12 @@
 <body>
 <header><a class="mark" href="/">ferrovisor</a></header>
 <main>
-<h1>A small bare-metal hypervisor that forks virtual machines</h1>
-<p class="lead">Ferrovisor is a type-1 hypervisor written in Rust. It runs directly on Intel hardware, boots Linux micro-VMs in milliseconds, and turns a running VM into a template that you can fork.</p>
-<p class="status"><strong>Experimental.</strong> Version 0.1.0 is the first public release, as source code under the AGPL-3.0: <a href="https://github.com/ferrovisor/ferrovisor">github.com/ferrovisor/ferrovisor</a>. A ready-made image comes next.</p>
+<h1>A fresh virtual machine for every task of your AI agent</h1>
+<p class="lead">AI agents write code and run it. Ferrovisor, a bare-metal (type-1) hypervisor written in Rust, gives them a place for that: a new Linux virtual machine, ready in milliseconds on real hardware, used once and thrown away.</p>
+<pre class="cmd">$ ferrovisor try
+$ claude mcp add sandbox -- fvctl mcp --template hello</pre>
+<p>After the download, that is all for Claude Code. Every other client of the <a href="https://modelcontextprotocol.io">Model Context Protocol</a> works the same way. <a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/quick-start-qemu.md">Try it on your Linux PC</a> or <a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/quick-start-usb.md">start a PC from a USB stick</a>.</p>
+<p class="status"><strong>Experimental,</strong> version 0.1.1. Open source under the AGPL-3.0: <a href="https://github.com/ferrovisor/ferrovisor">github.com/ferrovisor/ferrovisor</a>.</p>
 
 <figure class="demo" id="demo">
 <div class="bar"><span class="clock">273 ms</span><button type="button" hidden>Play again</button></div>
@@ -30,13 +33,22 @@
 </figure>
 
 <ul class="nums">
-<li class="num"><b>7.1 ms</b> from asking for a sandbox to the first output of a command in its own new VM</li>
+<li class="num"><b>5.5 ms</b> from asking for a sandbox to the first output of a command in its own new VM</li>
 <li class="num"><b>18 ms</b> from asking for a database to the first answer of the PostgreSQL in its own new VM, over the network</li>
 <li class="num"><b>31 ms</b> to boot a Linux VM from nothing to its first process</li>
 </ul>
 <p>Measured on one desktop PC in our lab. The first two are medians over many forks of a running template, the sandbox with a minimal image. Your hardware will differ.</p>
 
-<h2>What it does</h2>
+<h2>What the agent gets</h2>
+<ul>
+<li><strong>Five tools:</strong> create a sandbox, run a command, write a file, read a file, throw the sandbox away.</li>
+<li><strong>Its own Linux,</strong> as root. If it breaks something, the next sandbox is new again. A container image, such as Python, becomes a template for sandboxes.</li>
+<li><strong>Your limits.</strong> No network unless you allow it, a maximum number of sandboxes, a time limit. You set them; the agent cannot change them.</li>
+</ul>
+<p>Not only for agents: <code>fvctl sandbox run</code> does the same on the command line, and there is an HTTP API. <a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/12-sandbox.md">The guide</a> has the details.</p>
+
+<h2>How it works</h2>
+<p>A type-1 hypervisor runs directly on the hardware, with no operating system below it. Ferrovisor is a small one, written in Rust from scratch. It takes a snapshot of a running virtual machine and forks it: that is why a new one is ready so quickly.</p>
 <pre class="art" role="img" aria-label="Diagram: a management VM and several forks of one template run side by side on Ferrovisor, which runs directly on the hardware.">┌───────────────┐ ┌────────┐ ┌────────┐ ┌────────┐
 │ management VM │ │ <b>fork 1</b> │ │ <b>fork 2</b> │ │ <b>fork 3</b> │ …
 │ <i>API, network</i>  │ │ <i>Linux</i>  │ │ <i>Linux</i>  │ │ <i>Linux</i>  │
@@ -54,26 +66,20 @@
 <li><strong>Closed by default.</strong> VMs cannot reach each other, and reach the network only where you allow it.</li>
 </ul>
 
-<h2>What it is for</h2>
-<p>Sandboxes for AI agents and other code you do not trust: one VM per task, forked when needed and thrown away afterwards. A container image becomes a template, and one command runs in a new VM of its own:</p>
-<pre>$ fvctl sandbox run python -- python3 -c 'print("hello from a VM")'</pre>
-<p>AI agents get the same as tools through the Model Context Protocol (<code>fvctl mcp</code>).</p>
-
 <h2>How it is tested</h2>
 <ul>
-<li><strong>In the public repository:</strong> 545 unit tests and 7 fuzz targets.</li>
-<li><strong>In QEMU:</strong> 151 scenarios that boot the hypervisor. 27 of them are about hostile guests: VMs that misuse the CPU, memory, devices or the network, and must not harm the hypervisor or other VMs. This suite is not public.</li>
-<li><strong>On a real machine:</strong> among other tests, 3.3 million small sandboxes in 24 hours before the release, without a failure.</li>
+<li><strong>In the public repository:</strong> 562 unit tests and 7 fuzz targets.</li>
+<li><strong>In QEMU:</strong> 152 scenarios that boot the hypervisor. 27 of them are about hostile guests: VMs that misuse the CPU, memory, devices or the network, and must not harm the hypervisor or other VMs. This suite is not public.</li>
+<li><strong>On a real machine:</strong> among other tests, 3.3 million small sandboxes in 24 hours before the first release, without a failure.</li>
 </ul>
 <p>Tests find bugs, they do not prove that there are none. No outside security review has been done yet.</p>
 
 <h2>Try it</h2>
 <ul>
-<li><a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/10-try-it-in-a-vm.md">In a virtual machine</a>, with QEMU or Proxmox VE. You need an Intel CPU, nested virtualization, and some patience for the first build.</li>
-<li><a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/07-real-hardware.md">On a real machine</a>, from a USB stick.</li>
-<li><a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/12-sandbox.md">Sandboxes and AI agents</a>, step by step.</li>
+<li><a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/quick-start-qemu.md">On your Linux PC</a>, in QEMU: download, one command, first sandbox.</li>
+<li><a href="https://github.com/ferrovisor/ferrovisor/blob/main/docs/quick-start-usb.md">On a PC of its own</a>, from a USB stick. The disks of the PC are not touched.</li>
 </ul>
-<p>Read the <a href="https://github.com/ferrovisor/ferrovisor#known-limitations">known limitations</a> first. Do not use it for anything important yet.</p>
+<p>You need an Intel processor. Read the <a href="https://github.com/ferrovisor/ferrovisor#known-limitations">known limitations</a> first, and do not use it for anything important yet.</p>
 
 <h2>Contact</h2>
 <p>Bugs and ideas: <a href="https://github.com/ferrovisor/ferrovisor/issues">issues on GitHub</a>. Questions: <a href="mailto:hello@ferrovisor.org">hello@ferrovisor.org</a>. Security problems, privately please: <a href="mailto:security@ferrovisor.org">security@ferrovisor.org</a>.</p>
